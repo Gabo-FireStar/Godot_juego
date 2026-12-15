@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://co3bfysabub1e"]
+
+[ext_resource type="Texture2D" uid="uid://3ll5j4omgmx3" path="res://art/textures/piso_base.png" id="1_t1dia"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3vk1d"]
+size = Vector3(20, 0.2, 10.505981)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ah3cn"]
+albedo_color = Color(0.2901961, 0.30588236, 0.3019608, 1)
+albedo_texture = ExtResource("1_t1dia")
+roughness = 0.8
+rim_enabled = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sgp6g"]
+points = PackedVector3Array(-5, -0.1, -5, -5, 0.1, -5, 5, -0.1, -5, -5, -0.1, 5, -5, 0.1, 5, 5, 0.1, -5, 5, -0.1, 5, 5, 0.1, 5)
+
+[node name="Piso" type="MeshInstance3D" unique_id=2010328406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007843256, 0.052010536, -0.028092027)
+mesh = SubResource("BoxMesh_3vk1d")
+surface_material_override/0 = SubResource("StandardMaterial3D_ah3cn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1815390822]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1460212929]
+shape = SubResource("ConvexPolygonShape3D_sgp6g")
